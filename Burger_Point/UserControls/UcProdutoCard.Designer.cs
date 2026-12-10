@@ -33,7 +33,9 @@
             lblDescricao = new Label();
             lblPreco = new Label();
             btnAdicionar = new Button();
+            nudQuantidade = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)picProduto).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudQuantidade).BeginInit();
             SuspendLayout();
             // 
             // picProduto
@@ -77,12 +79,23 @@
             // 
             // btnAdicionar
             // 
-            btnAdicionar.Location = new Point(14, 225);
+            btnAdicionar.Location = new Point(85, 230);
             btnAdicionar.Name = "btnAdicionar";
-            btnAdicionar.Size = new Size(190, 32);
+            btnAdicionar.Size = new Size(119, 32);
             btnAdicionar.TabIndex = 4;
             btnAdicionar.Text = "ADICIONAR";
             btnAdicionar.UseVisualStyleBackColor = true;
+            // 
+            // nudQuantidade
+            // 
+            nudQuantidade.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            nudQuantidade.Location = new Point(14, 230);
+            nudQuantidade.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
+            nudQuantidade.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudQuantidade.Name = "nudQuantidade";
+            nudQuantidade.Size = new Size(57, 27);
+            nudQuantidade.TabIndex = 5;
+            nudQuantidade.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // UcProdutoCard
             // 
@@ -90,6 +103,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
             BorderStyle = BorderStyle.FixedSingle;
+            Controls.Add(nudQuantidade);
             Controls.Add(btnAdicionar);
             Controls.Add(lblPreco);
             Controls.Add(lblDescricao);
@@ -98,6 +112,7 @@
             Name = "UcProdutoCard";
             Size = new Size(218, 268);
             ((System.ComponentModel.ISupportInitialize)picProduto).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudQuantidade).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -109,5 +124,6 @@
         private Label lblDescricao;
         private Label lblPreco;
         private Button btnAdicionar;
+        private NumericUpDown nudQuantidade;
     }
 }

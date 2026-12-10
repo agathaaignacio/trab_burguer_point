@@ -28,7 +28,7 @@ namespace Burger_Point
             produtos.Add(new Produto(4, "Batata frita", "Batatas rústicas douradas com casca, sal grosso e ervas.", 12.00m, "Acompanhamento", true));
             produtos.Add(new Produto(5, "Onion rings", "Anéis de cebola empanados crocantes com molho da casa.", 14.50m, "Acompanhamento", true));
             produtos.Add(new Produto(6, "Refrigerante", "Bebida gelada com gelo e rodela cítrica.", 6.00m, "Bebida", true));
-            produtos.Add(new Produto(7, "Milk-shake", "Milk-shake de chocolate com chantilly, calda e waffle.", 16.00m, "Bebida", true));
+            produtos.Add(new Produto(7, "Milk-Shake", "Milk-shake de chocolate com chantilly, calda e waffle.", 16.00m, "Bebida", true));
             produtos.Add(new Produto(8, "Sorvete", "Baunilha e chocolate com calda, castanhas e waffle.", 9.90m, "Sobremesa", true));
             produtos.Add(new Produto(9, "Brownie", "Brownie de chocolate com nozes, calda e sorvete.", 11.00m, "Sobremesa", true));
         }
@@ -48,15 +48,13 @@ namespace Burger_Point
             }
         }
 
-        private void AdicionarAoPedido(Produto produto)
+        private void AdicionarAoPedido(Produto produto, int quantidade)
         {
-            ItemPedido item = new ItemPedido(produto, 1, produto.Preco);
+            ItemPedido item = new ItemPedido(produto, quantidade, produto.Preco);
 
             pedido.AdicionarItem(item);
 
             AtualizarListaPedido();
-
-            MessageBox.Show(produto.Nome + " adicionado ao pedido!");
         }
 
         private void AtualizarListaPedido()

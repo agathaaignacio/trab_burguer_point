@@ -17,6 +17,8 @@ namespace Burger_Point.UserControls
 
         internal event Action<Produto> ProdutoAdicionado;
 
+        public int QuantidadeSelecionada { get; private set; }
+
         public UcProdutoCard()
         {
             InitializeComponent();
@@ -76,8 +78,6 @@ namespace Burger_Point.UserControls
             string pasta = Path.Combine(Application.StartupPath, "Img");
             string arquivo = Path.Combine(pasta, caminho);
 
-            //MessageBox.Show(arquivo);
-
             if (File.Exists(arquivo))
             {
                 picProduto.Image = Image.FromFile(arquivo);
@@ -86,7 +86,16 @@ namespace Burger_Point.UserControls
 
         private void btnAdicionar_Click(object sender, EventArgs e)
         {
+            QuantidadeSelecionada = Quantidade();
+
             ProdutoAdicionado?.Invoke(produto);
+
+            nudQuantidade.Value = 1;
+        }
+
+        public int Quantidade()
+        {
+            return (int)nudQuantidade.Value;
         }
     }
 }
