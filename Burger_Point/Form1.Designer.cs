@@ -42,6 +42,8 @@
             lblDescricaoProdutos = new Label();
             lblTituloProdutos = new Label();
             pnlCarrinho = new Panel();
+            btnLimparPedido = new Button();
+            btnExcluirItem = new Button();
             lblCarrinho = new Label();
             pnlCabecalho.SuspendLayout();
             pnlLogo.SuspendLayout();
@@ -54,11 +56,11 @@
             // 
             lblTitulo.AutoSize = true;
             lblTitulo.BackColor = Color.Transparent;
-            lblTitulo.Font = new Font("Segoe UI Semibold", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = Color.White;
             lblTitulo.Location = new Point(75, 17);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(161, 30);
+            lblTitulo.Size = new Size(172, 30);
             lblTitulo.TabIndex = 0;
             lblTitulo.Text = "BURGER POINT";
             // 
@@ -75,12 +77,14 @@
             // 
             lstPedido.BackColor = Color.White;
             lstPedido.BorderStyle = BorderStyle.None;
-            lstPedido.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lstPedido.ForeColor = Color.FromArgb(23, 32, 51);
+            lstPedido.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lstPedido.ForeColor = Color.FromArgb(45, 45, 45);
             lstPedido.FormattingEnabled = true;
-            lstPedido.Location = new Point(15, 67);
+            lstPedido.IntegralHeight = false;
+            lstPedido.Location = new Point(15, 52);
             lstPedido.Name = "lstPedido";
-            lstPedido.Size = new Size(280, 238);
+            lstPedido.SelectionMode = SelectionMode.None;
+            lstPedido.Size = new Size(285, 286);
             lstPedido.TabIndex = 4;
             // 
             // lblTotal
@@ -89,7 +93,7 @@
             lblTotal.BackColor = Color.Transparent;
             lblTotal.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotal.ForeColor = Color.FromArgb(23, 32, 51);
-            lblTotal.Location = new Point(15, 335);
+            lblTotal.Location = new Point(15, 341);
             lblTotal.Name = "lblTotal";
             lblTotal.Size = new Size(144, 25);
             lblTotal.TabIndex = 5;
@@ -103,12 +107,13 @@
             btnConfirmarPedido.FlatStyle = FlatStyle.Flat;
             btnConfirmarPedido.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnConfirmarPedido.ForeColor = Color.White;
-            btnConfirmarPedido.Location = new Point(15, 390);
+            btnConfirmarPedido.Location = new Point(15, 379);
             btnConfirmarPedido.Name = "btnConfirmarPedido";
-            btnConfirmarPedido.Size = new Size(280, 45);
+            btnConfirmarPedido.Size = new Size(280, 30);
             btnConfirmarPedido.TabIndex = 6;
             btnConfirmarPedido.Text = "CONFIRMAR PEDIDO";
             btnConfirmarPedido.UseVisualStyleBackColor = false;
+            btnConfirmarPedido.Click += btnConfirmarPedido_Click;
             // 
             // pnlCabecalho
             // 
@@ -184,6 +189,8 @@
             // pnlCarrinho
             // 
             pnlCarrinho.BackColor = SystemColors.InactiveBorder;
+            pnlCarrinho.Controls.Add(btnLimparPedido);
+            pnlCarrinho.Controls.Add(btnExcluirItem);
             pnlCarrinho.Controls.Add(lblCarrinho);
             pnlCarrinho.Controls.Add(lstPedido);
             pnlCarrinho.Controls.Add(lblTotal);
@@ -192,6 +199,38 @@
             pnlCarrinho.Name = "pnlCarrinho";
             pnlCarrinho.Size = new Size(310, 520);
             pnlCarrinho.TabIndex = 11;
+            // 
+            // btnLimparPedido
+            // 
+            btnLimparPedido.BackColor = Color.FromArgb(0, 0, 64);
+            btnLimparPedido.Cursor = Cursors.Hand;
+            btnLimparPedido.FlatAppearance.BorderSize = 0;
+            btnLimparPedido.FlatStyle = FlatStyle.Flat;
+            btnLimparPedido.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLimparPedido.ForeColor = Color.White;
+            btnLimparPedido.Location = new Point(15, 417);
+            btnLimparPedido.Name = "btnLimparPedido";
+            btnLimparPedido.Size = new Size(280, 30);
+            btnLimparPedido.TabIndex = 13;
+            btnLimparPedido.Text = "LIMPAR PEDIDO";
+            btnLimparPedido.UseVisualStyleBackColor = false;
+            btnLimparPedido.Click += btnLimparPedido_Click;
+            // 
+            // btnExcluirItem
+            // 
+            btnExcluirItem.BackColor = Color.Red;
+            btnExcluirItem.Cursor = Cursors.Hand;
+            btnExcluirItem.FlatAppearance.BorderSize = 0;
+            btnExcluirItem.FlatStyle = FlatStyle.Flat;
+            btnExcluirItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnExcluirItem.ForeColor = Color.White;
+            btnExcluirItem.Location = new Point(15, 473);
+            btnExcluirItem.Name = "btnExcluirItem";
+            btnExcluirItem.Size = new Size(280, 26);
+            btnExcluirItem.TabIndex = 6;
+            btnExcluirItem.Text = "CANCELAR PEDIDO";
+            btnExcluirItem.UseVisualStyleBackColor = false;
+            btnExcluirItem.Click += btnExcluirItem_Click;
             // 
             // lblCarrinho
             // 
@@ -247,5 +286,7 @@
         private Label lblTituloProdutos;
         private Panel pnlCarrinho;
         private Label lblCarrinho;
+        private Button btnExcluirItem;
+        private Button btnLimparPedido;
     }
 }

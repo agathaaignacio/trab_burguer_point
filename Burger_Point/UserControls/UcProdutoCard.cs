@@ -1,13 +1,8 @@
-﻿
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+﻿using System;
 using System.Drawing;
-using System.Text;
+using System.IO;
 using System.Windows.Forms;
 using Burger_Point.Models;
-using System.IO;
 
 namespace Burger_Point.UserControls
 {
@@ -15,13 +10,15 @@ namespace Burger_Point.UserControls
     {
         private Produto produto;
 
-        internal event Action<Produto> ProdutoAdicionado;
-
-        public int QuantidadeSelecionada { get; private set; }
+        internal event Action<Produto, int> ProdutoAdicionado;
 
         public UcProdutoCard()
         {
             InitializeComponent();
+
+            nudQuantidade.Minimum = 1;
+            nudQuantidade.Value = 1;
+            nudQuantidade.Maximum = 99;
 
             btnAdicionar.Click += btnAdicionar_Click;
         }
@@ -32,70 +29,50 @@ namespace Burger_Point.UserControls
 
             lblNome.Text = produto.Nome;
             lblDescricao.Text = produto.Descricao;
-            lblPreco.Text = "R$ " + produto.Preco.ToString("F2");
+            lblPreco.Text = produto.Preco.ToString("C2");
 
-            string caminho = "";
-
-            switch (produto.Nome)
+            string nomeArquivo = ObterNomeImagem(produto.Nome);
+            if (!string.IsNullOrEmpty(nomeArquivo))
             {
-                case "Burger clássico":
-                    caminho = "burger_classico.png";
-                    break;
-
-                case "Cheeseburger":
-                    caminho = "cheeseburger.png";
-                    break;
-
-                case "Chicken crispy":
-                    caminho = "chicken_crispy.png";
-                    break;
-
-                case "Batata frita":
-                    caminho = "batata_frita.png";
-                    break;
-
-                case "Onion rings":
-                    caminho = "onion_rings.png";
-                    break;
-
-                case "Refrigerante":
-                    caminho = "refrigerante.png";
-                    break;
-
-                case "Milk-shake":
-                    caminho = "milkshake.png";
-                    break;
-
-                case "Sorvete":
-                    caminho = "sorvete.png";
-                    break;
-
-                case "Brownie":
-                    caminho = "brownie.png";
-                    break;
+                string caminhoImagem = Path.Combine(Application.StartupPath, "Img", nomeArquivo);
+                if (File.Exists(caminhoImagem))
+                {
+                    picProduto.Image = Image.FromFile(caminhoImagem);
+                }
             }
+        }
 
-            string pasta = Path.Combine(Application.StartupPath, "Img");
-            string arquivo = Path.Combine(pasta, caminho);
-
-            if (File.Exists(arquivo))
+        private string ObterNomeImagem(string nomeProduto)
+        {
+            return nomeProduto.Trim().ToLower() switch
             {
-                picProduto.Image = Image.FromFile(arquivo);
-            }
+                "burger clássico" => "burger_classico.png",
+                "cheeseburger" => "cheeseburger.png",
+                "chicken crispy" => "chicken_crispy.png",
+                "batata frita" => "batata_frita.png",
+                "onion rings" => "onion_rings.png",
+                "refrigerante" => "refrigerante.png",
+                "milk-shake" => "milkshake.png",
+                "sorvete" => "sorvete.png",
+                "brownie" => "brownie.png",
+                _ => ""
+            };
         }
 
         private void btnAdicionar_Click(object sender, EventArgs e)
         {
-            QuantidadeSelecionada = Quantidade();
+            if (produto == null) return;
 
-            ProdutoAdicionado?.Invoke(produto);
+            int quantidade = (int)nudQuantidade.Value;
+            if (quantidade <= 0)
+            {
+                MessageBox.Show("Informe uma quantidade maior que zero.", "Atenção",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
+            ProdutoAdicionado?.Invoke(produto, quantidade);
             nudQuantidade.Value = 1;
-        }
-
-        public int Quantidade()
-        {
-            return (int)nudQuantidade.Value;
         }
     }
 }

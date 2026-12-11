@@ -54,9 +54,9 @@
             lblNome.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblNome.Location = new Point(14, 125);
             lblNome.Name = "lblNome";
-            lblNome.Size = new Size(51, 20);
+            lblNome.Size = new Size(135, 20);
             lblNome.TabIndex = 1;
-            lblNome.Text = "label1";
+            lblNome.Text = "Nome do produto";
             // 
             // lblDescricao
             // 
@@ -65,7 +65,7 @@
             lblDescricao.Name = "lblDescricao";
             lblDescricao.Size = new Size(190, 35);
             lblDescricao.TabIndex = 2;
-            lblDescricao.Text = "label1";
+            lblDescricao.Text = "Descrição";
             // 
             // lblPreco
             // 
@@ -73,9 +73,9 @@
             lblPreco.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPreco.Location = new Point(14, 195);
             lblPreco.Name = "lblPreco";
-            lblPreco.Size = new Size(57, 21);
+            lblPreco.Size = new Size(53, 21);
             lblPreco.TabIndex = 3;
-            lblPreco.Text = "label1";
+            lblPreco.Text = "Preço";
             // 
             // btnAdicionar
             // 
