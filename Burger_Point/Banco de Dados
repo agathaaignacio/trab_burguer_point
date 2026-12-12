@@ -1,0 +1,105 @@
+CREATE DATABASE IF NOT EXISTS BurgerPointDB;
+
+USE BurgerPointDB;
+
+-- TABELA: PRODUTOS
+CREATE TABLE IF NOT EXISTS Produtos (
+    Id INT NOT NULL AUTO_INCREMENT,
+    Nome VARCHAR(100) NOT NULL,
+    Descricao VARCHAR(255),
+    Preco DECIMAL(10,2) NOT NULL,
+    Categoria VARCHAR(50) NOT NULL,
+    Disponivel BOOLEAN NOT NULL DEFAULT TRUE,
+
+    PRIMARY KEY (Id),
+    CONSTRAINT CK_Produtos_Preco CHECK (Preco >= 0)
+);
+
+-- TABELA: PEDIDOS
+CREATE TABLE IF NOT EXISTS Pedidos (
+    Id INT NOT NULL AUTO_INCREMENT,
+    DataPedido DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    ValorTotal DECIMAL(10,2) NOT NULL,
+    Status VARCHAR(30) NOT NULL DEFAULT 'Pendente',
+
+    PRIMARY KEY (Id),
+    CONSTRAINT CK_Pedidos_ValorTotal CHECK (ValorTotal >= 0)
+);
+
+-- TABELA: ITENS DO PEDIDO
+CREATE TABLE IF NOT EXISTS ItensPedido (
+    Id INT NOT NULL AUTO_INCREMENT,
+    PedidoId INT NOT NULL,
+    ProdutoId INT NOT NULL,
+    Quantidade INT NOT NULL,
+    PrecoUnitario DECIMAL(10,2) NOT NULL,
+    Subtotal DECIMAL(10,2) NOT NULL,
+
+    PRIMARY KEY (Id),
+
+    CONSTRAINT FK_ItensPedido_Pedidos
+        FOREIGN KEY (PedidoId)
+        REFERENCES Pedidos(Id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT FK_ItensPedido_Produtos
+        FOREIGN KEY (ProdutoId)
+        REFERENCES Produtos(Id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT CK_ItensPedido_Quantidade
+        CHECK (Quantidade > 0),
+
+    CONSTRAINT CK_ItensPedido_Preco
+        CHECK (PrecoUnitario >= 0 AND Subtotal >= 0)
+);
+
+
+
+INSERT INTO Produtos
+(Id, Nome, Descricao, Preco, Categoria, Disponivel)
+VALUES
+(1, 'Burger Clássico',
+ 'Brioche, carne suculenta, alface, tomate e molho da casa.',
+ 24.90, 'Hambúrguer', TRUE),
+
+(2, 'Cheeseburger',
+ 'Brioche, carne suculenta, cheddar derretido.',
+ 19.90, 'Hambúrguer', TRUE),
+
+(3, 'Chicken Crispy',
+ 'Frango empanado crocante, coleslaw, picles e molho da casa.',
+ 26.50, 'Acompanhamento', TRUE),
+
+(4, 'Batata Frita',
+ 'Batatas rústicas douradas com casca, sal grosso e ervas.',
+ 12.00, 'Acompanhamento', TRUE),
+
+(5, 'Onion Rings',
+ 'Anéis de cebola empanados crocantes com molho da casa.',
+ 14.50, 'Acompanhamento', TRUE),
+
+(6, 'Refrigerante',
+ 'Bebida gelada com gelo e rodela cítrica.',
+ 6.00, 'Bebida', TRUE),
+
+(7, 'Milk-Shake',
+ 'Milk-shake de chocolate com chantilly, calda e waffle.',
+ 16.00, 'Bebida', TRUE),
+
+(8, 'Sorvete',
+ 'Baunilha e chocolate com calda, castanhas e waffle.',
+ 9.90, 'Sobremesa', TRUE),
+
+(9, 'Brownie',
+ 'Brownie de chocolate com nozes, calda e sorvete.',
+ 11.00, 'Sobremesa', TRUE);
+
+
+
+SELECT * FROM Produtos;
+
+SELECT * FROM Pedidos;
+
+SELECT * FROM ItensPedido;
+
