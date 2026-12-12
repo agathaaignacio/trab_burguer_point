@@ -11,6 +11,7 @@ namespace Burger_Point.Models
 
         public decimal Total => Itens.Sum(item => item.Subtotal);
 
+        // Adiciona um produto ao pedido
         public void AdicionarItem(Produto produto, int quantidade)
         {
             if (produto == null)
@@ -35,6 +36,7 @@ namespace Burger_Point.Models
             }
         }
 
+        // Remove um item pela posição na lista
         public void RemoverItem(int indice)
         {
             if (indice >= 0 && indice < Itens.Count)
@@ -43,6 +45,16 @@ namespace Burger_Point.Models
             }
         }
 
+        // Remove um item pelo objeto
+        public void RemoverItem(ItemPedido item)
+        {
+            if (item != null)
+            {
+                Itens.Remove(item);
+            }
+        }
+
+        // Cancela o pedido inteiro
         public void Limpar()
         {
             Itens.Clear();

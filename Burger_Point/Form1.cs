@@ -1,9 +1,10 @@
+
+using System;
+using System.Collections.Generic;
+using System.Windows.Forms;
 using Burger_Point.Dados;
 using Burger_Point.Models;
 using Burger_Point.UserControls;
-using System.Collections.Generic;
-using System.Windows.Forms;
-using MySqlConnector;
 
 namespace Burger_Point
 {
@@ -16,39 +17,25 @@ namespace Burger_Point
         {
             InitializeComponent();
 
-            using (var conexao = Conexao.ObterConexao())
-            {
-                conexao.Open();
-                MessageBox.Show("Conexão com o banco realizada com sucesso!");
-            }
-
-            CadastrarProdutos();
+            produtos = ProdutoRepository.ListarProdutos();
 
             CarregarProdutos();
+
+            AtualizarListaPedido();
         }
 
-        private void CadastrarProdutos()
-        {
-            produtos.Add(new Produto(1, "Burger Clássico", "Brioche, carne suculenta, alface, tomate e molho da casa.", 24.90m, "Hambúrguer", true));
-            produtos.Add(new Produto(2, "Cheeseburger", "Brioche, carne suculenta, cheddar derretido.", 19.90m, "Hambúrguer", true));
-            produtos.Add(new Produto(3, "Chicken Crispy", "Frango empanado crocante, coleslaw, picles e molho da casa.", 26.50m, "Acompanhamento", true));
-            produtos.Add(new Produto(4, "Batata Frita", "Batatas rústicas douradas com casca, sal grosso e ervas.", 12.00m, "Acompanhamento", true));
-            produtos.Add(new Produto(5, "Onion Rings", "Anéis de cebola empanados crocantes com molho da casa.", 14.50m, "Acompanhamento", true));
-            produtos.Add(new Produto(6, "Refrigerante", "Bebida gelada com gelo e rodela cítrica.", 6.00m, "Bebida", true));
-            produtos.Add(new Produto(7, "Milk-Shake", "Milk-shake de chocolate com chantilly, calda e waffle.", 16.00m, "Bebida", true));
-            produtos.Add(new Produto(8, "Sorvete", "Baunilha e chocolate com calda, castanhas e waffle.", 9.90m, "Sobremesa", true));
-            produtos.Add(new Produto(9, "Brownie", "Brownie de chocolate com nozes, calda e sorvete.", 11.00m, "Sobremesa", true));
-        }
-
+        // Carrega os produtos no cardápio
         private void CarregarProdutos()
         {
             flpProdutos.Controls.Clear();
 
             foreach (Produto produto in produtos)
             {
-                if (!produto.Disponivel) continue;
+                if (!produto.Disponivel)
+                    continue;
 
                 UcProdutoCard card = new UcProdutoCard();
+
                 card.CarregarProduto(produto);
                 card.ProdutoAdicionado += AdicionarAoPedido;
 
@@ -56,6 +43,7 @@ namespace Burger_Point
             }
         }
 
+        // Adiciona o produto ao pedido
         private void AdicionarAoPedido(Produto produto, int quantidade)
         {
             if (produto == null)
@@ -81,6 +69,7 @@ namespace Burger_Point
             AtualizarListaPedido();
         }
 
+        // Atualiza a lista e o valor total
         private void AtualizarListaPedido()
         {
             lstPedido.Items.Clear();
@@ -88,18 +77,57 @@ namespace Burger_Point
             foreach (ItemPedido item in pedido.Itens)
             {
                 lstPedido.Items.Add(
-                    $"{item.Quantidade}x {item.Produto.Nome} ({item.PrecoUnitario:C2})");
+                    item.Produto.Nome + " - " +
+                    item.Quantidade + "x " +
+                    item.PrecoUnitario.ToString("C2")
+                );
             }
 
-            lblTotal.Text = $"TOTAL: {pedido.Total:C2}";
+            lblTotal.Text = "TOTAL: " + pedido.Total.ToString("C2");
         }
 
-        private void ExcluirItemPedido()
+        // Carrega a quantidade do produto selecionado
+        private void lstPedido_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (lstPedido.SelectedIndex == -1)
+                return;
+
+            ItemPedido item = pedido.Itens[lstPedido.SelectedIndex];
+
+            nudAlterarQuantidade.Value = item.Quantidade;
+        }
+
+        // Altera a quantidade do produto selecionado
+        private void btnAlterarQuantidade_Click(object sender, EventArgs e)
         {
             if (lstPedido.SelectedIndex == -1)
             {
-                MessageBox.Show("Selecione um produto para excluir.",
-                    "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Selecione um produto do pedido.");
+                return;
+            }
+
+            int indice = lstPedido.SelectedIndex;
+
+            int quantidade = (int)nudAlterarQuantidade.Value;
+
+            pedido.Itens[indice].Quantidade = quantidade;
+
+            AtualizarListaPedido();
+
+            lstPedido.SelectedIndex = indice;
+        }
+
+        // Remove o produto selecionado
+        private void btnCancelarPedido_Click(object sender, EventArgs e)
+        {
+            if (lstPedido.SelectedIndex == -1)
+            {
+                MessageBox.Show(
+                    "Selecione um produto do pedido para cancelar.",
+                    "Atenção",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
 
                 return;
             }
@@ -107,19 +135,21 @@ namespace Burger_Point
             pedido.RemoverItem(lstPedido.SelectedIndex);
 
             AtualizarListaPedido();
+
+            nudAlterarQuantidade.Value = 1;
         }
 
-        private void btnExcluirItem_Click(object sender, EventArgs e)
-        {
-            ExcluirItemPedido();
-        }
-
+        // Limpa todos os produtos do pedido
         private void btnLimparPedido_Click(object sender, EventArgs e)
         {
             if (pedido.Itens.Count == 0)
             {
-                MessageBox.Show("Não existem itens no pedido.",
-                    "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Não existem itens no pedido.",
+                    "Atenção",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
 
                 return;
             }
@@ -128,40 +158,70 @@ namespace Burger_Point
                 "Deseja realmente limpar todo o pedido?",
                 "Confirmar limpeza",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxIcon.Question
+            );
 
             if (resultado == DialogResult.Yes)
             {
                 pedido.Limpar();
+
                 AtualizarListaPedido();
+
+                nudAlterarQuantidade.Value = 1;
             }
         }
 
+        // Confirma e registra o pedido no banco de dados
         private void btnConfirmarPedido_Click(object sender, EventArgs e)
         {
             if (pedido.Itens.Count == 0)
             {
-                MessageBox.Show("Adicione produtos antes de confirmar o pedido.",
-                    "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Adicione produtos antes de confirmar o pedido.",
+                    "Atenção",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
 
                 return;
             }
 
             DialogResult resultado = MessageBox.Show(
-                $"Deseja confirmar o pedido no valor de {pedido.Total:C2}?",
+                "Deseja confirmar o pedido no valor de " +
+                pedido.Total.ToString("C2") + "?",
                 "Confirmação do pedido",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxIcon.Question
+            );
 
             if (resultado == DialogResult.Yes)
             {
-                MessageBox.Show("Pedido confirmado com sucesso!",
-                    "Burger Point",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                try
+                {
+                    int idPedido = PedidoRepository.SalvarPedido(pedido);
 
-                pedido.Limpar();
-                AtualizarListaPedido();
+                    MessageBox.Show(
+                        "Pedido registrado com sucesso!\n\nNúmero da venda: " + idPedido,
+                        "Burger Point",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+
+                    pedido.Limpar();
+
+                    AtualizarListaPedido();
+
+                    nudAlterarQuantidade.Value = 1;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        "Não foi possível registrar o pedido.\n\nErro: " + ex.Message,
+                        "Erro",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+                }
             }
         }
     }

@@ -42,6 +42,8 @@
             lblDescricaoProdutos = new Label();
             lblTituloProdutos = new Label();
             pnlCarrinho = new Panel();
+            nudAlterarQuantidade = new NumericUpDown();
+            btnAlterarQuantidade = new Button();
             btnLimparPedido = new Button();
             btnExcluirItem = new Button();
             lblCarrinho = new Label();
@@ -50,6 +52,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             pnlCardapioProdutos.SuspendLayout();
             pnlCarrinho.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudAlterarQuantidade).BeginInit();
             SuspendLayout();
             // 
             // lblTitulo
@@ -77,15 +80,15 @@
             // 
             lstPedido.BackColor = Color.White;
             lstPedido.BorderStyle = BorderStyle.None;
-            lstPedido.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lstPedido.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lstPedido.ForeColor = Color.FromArgb(45, 45, 45);
             lstPedido.FormattingEnabled = true;
             lstPedido.IntegralHeight = false;
             lstPedido.Location = new Point(15, 52);
             lstPedido.Name = "lstPedido";
-            lstPedido.SelectionMode = SelectionMode.None;
             lstPedido.Size = new Size(285, 286);
             lstPedido.TabIndex = 4;
+            lstPedido.SelectedIndexChanged += lstPedido_SelectedIndexChanged;
             // 
             // lblTotal
             // 
@@ -105,11 +108,11 @@
             btnConfirmarPedido.Cursor = Cursors.Hand;
             btnConfirmarPedido.FlatAppearance.BorderSize = 0;
             btnConfirmarPedido.FlatStyle = FlatStyle.Flat;
-            btnConfirmarPedido.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnConfirmarPedido.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnConfirmarPedido.ForeColor = Color.White;
-            btnConfirmarPedido.Location = new Point(15, 379);
+            btnConfirmarPedido.Location = new Point(15, 506);
             btnConfirmarPedido.Name = "btnConfirmarPedido";
-            btnConfirmarPedido.Size = new Size(280, 30);
+            btnConfirmarPedido.Size = new Size(280, 52);
             btnConfirmarPedido.TabIndex = 6;
             btnConfirmarPedido.Text = "CONFIRMAR PEDIDO";
             btnConfirmarPedido.UseVisualStyleBackColor = false;
@@ -163,7 +166,7 @@
             pnlCardapioProdutos.Controls.Add(flpProdutos);
             pnlCardapioProdutos.Location = new Point(18, 98);
             pnlCardapioProdutos.Name = "pnlCardapioProdutos";
-            pnlCardapioProdutos.Size = new Size(740, 520);
+            pnlCardapioProdutos.Size = new Size(740, 575);
             pnlCardapioProdutos.TabIndex = 10;
             // 
             // lblDescricaoProdutos
@@ -189,6 +192,8 @@
             // pnlCarrinho
             // 
             pnlCarrinho.BackColor = SystemColors.InactiveBorder;
+            pnlCarrinho.Controls.Add(nudAlterarQuantidade);
+            pnlCarrinho.Controls.Add(btnAlterarQuantidade);
             pnlCarrinho.Controls.Add(btnLimparPedido);
             pnlCarrinho.Controls.Add(btnExcluirItem);
             pnlCarrinho.Controls.Add(lblCarrinho);
@@ -197,20 +202,47 @@
             pnlCarrinho.Controls.Add(btnConfirmarPedido);
             pnlCarrinho.Location = new Point(772, 98);
             pnlCarrinho.Name = "pnlCarrinho";
-            pnlCarrinho.Size = new Size(310, 520);
+            pnlCarrinho.Size = new Size(310, 575);
             pnlCarrinho.TabIndex = 11;
+            // 
+            // nudAlterarQuantidade
+            // 
+            nudAlterarQuantidade.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            nudAlterarQuantidade.Location = new Point(52, 407);
+            nudAlterarQuantidade.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
+            nudAlterarQuantidade.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudAlterarQuantidade.Name = "nudAlterarQuantidade";
+            nudAlterarQuantidade.Size = new Size(57, 29);
+            nudAlterarQuantidade.TabIndex = 12;
+            nudAlterarQuantidade.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // btnAlterarQuantidade
+            // 
+            btnAlterarQuantidade.BackColor = Color.Navy;
+            btnAlterarQuantidade.Cursor = Cursors.Hand;
+            btnAlterarQuantidade.FlatAppearance.BorderSize = 0;
+            btnAlterarQuantidade.FlatStyle = FlatStyle.Flat;
+            btnAlterarQuantidade.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAlterarQuantidade.ForeColor = Color.White;
+            btnAlterarQuantidade.Location = new Point(122, 403);
+            btnAlterarQuantidade.Name = "btnAlterarQuantidade";
+            btnAlterarQuantidade.Size = new Size(167, 35);
+            btnAlterarQuantidade.TabIndex = 14;
+            btnAlterarQuantidade.Text = "ALTERAR QUANTIDADE";
+            btnAlterarQuantidade.UseVisualStyleBackColor = false;
+            btnAlterarQuantidade.Click += btnAlterarQuantidade_Click;
             // 
             // btnLimparPedido
             // 
-            btnLimparPedido.BackColor = Color.FromArgb(0, 0, 64);
+            btnLimparPedido.BackColor = SystemColors.ControlDarkDark;
             btnLimparPedido.Cursor = Cursors.Hand;
             btnLimparPedido.FlatAppearance.BorderSize = 0;
             btnLimparPedido.FlatStyle = FlatStyle.Flat;
             btnLimparPedido.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLimparPedido.ForeColor = Color.White;
-            btnLimparPedido.Location = new Point(15, 417);
+            btnLimparPedido.Location = new Point(163, 460);
             btnLimparPedido.Name = "btnLimparPedido";
-            btnLimparPedido.Size = new Size(280, 30);
+            btnLimparPedido.Size = new Size(126, 26);
             btnLimparPedido.TabIndex = 13;
             btnLimparPedido.Text = "LIMPAR PEDIDO";
             btnLimparPedido.UseVisualStyleBackColor = false;
@@ -218,19 +250,19 @@
             // 
             // btnExcluirItem
             // 
-            btnExcluirItem.BackColor = Color.Red;
+            btnExcluirItem.BackColor = Color.Firebrick;
             btnExcluirItem.Cursor = Cursors.Hand;
             btnExcluirItem.FlatAppearance.BorderSize = 0;
             btnExcluirItem.FlatStyle = FlatStyle.Flat;
             btnExcluirItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnExcluirItem.ForeColor = Color.White;
-            btnExcluirItem.Location = new Point(15, 473);
+            btnExcluirItem.Location = new Point(13, 460);
             btnExcluirItem.Name = "btnExcluirItem";
-            btnExcluirItem.Size = new Size(280, 26);
+            btnExcluirItem.Size = new Size(144, 26);
             btnExcluirItem.TabIndex = 6;
             btnExcluirItem.Text = "CANCELAR PEDIDO";
             btnExcluirItem.UseVisualStyleBackColor = false;
-            btnExcluirItem.Click += btnExcluirItem_Click;
+            btnExcluirItem.Click += btnCancelarPedido_Click;
             // 
             // lblCarrinho
             // 
@@ -247,7 +279,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 245, 248);
-            ClientSize = new Size(1084, 647);
+            ClientSize = new Size(1084, 685);
             Controls.Add(pnlCarrinho);
             Controls.Add(pnlCardapioProdutos);
             Controls.Add(pnlLogo);
@@ -267,6 +299,7 @@
             pnlCardapioProdutos.PerformLayout();
             pnlCarrinho.ResumeLayout(false);
             pnlCarrinho.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)nudAlterarQuantidade).EndInit();
             ResumeLayout(false);
         }
 
@@ -288,5 +321,7 @@
         private Label lblCarrinho;
         private Button btnExcluirItem;
         private Button btnLimparPedido;
+        private Button btnAlterarQuantidade;
+        private NumericUpDown nudAlterarQuantidade;
     }
 }
